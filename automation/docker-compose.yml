@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  revolve-automation:
+    image: dadidelux/revolve-automation:latest
+    container_name: revolve-clock-automation
+    restart: unless-stopped
+    environment:
+      # Load from .env file
+      - REVOLVE_USERNAME=${REVOLVE_USERNAME}
+      - REVOLVE_PASSWORD=${REVOLVE_PASSWORD}
+      - SLACK_CHANNEL=${SLACK_CHANNEL:-#revolve-attendance}
+      - SLACK_BOT_TOKEN=${SLACK_BOT_TOKEN}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - HEADLESS=true
+      - TZ=Asia/Manila
+    volumes:
+      # Persist screenshots and logs
+      - ./automation/screenshots:/app/automation/screenshots
+      - ./logs:/app/logs
+      # Mount .env file for credentials
+      - ./.env:/app/.env:ro
+    networks:
+      - automation-network
+    # Add health check
+    healthcheck:
+      test: ["CMD", "pgrep", "cron"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  automation-network:
+    driver: bridge

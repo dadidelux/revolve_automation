@@ -1,0 +1,4 @@
+0 7 * * 2-6 cd /app && /usr/local/bin/python selenium_clock_automation.py >> /app/logs/cron.log 2>&1
+0 12 * * 2-6 cd /app && /usr/local/bin/python selenium_clock_automation.py >> /app/logs/cron.log 2>&1
+0 13 * * 2-6 cd /app && /usr/local/bin/python selenium_clock_automation.py >> /app/logs/cron.log 2>&1
+0 18 * * 2-6 cd /app && /usr/local/bin/python selenium_clock_automation.py >> /app/logs/cron.log 2>&1

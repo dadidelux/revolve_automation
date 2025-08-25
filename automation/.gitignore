@@ -1,0 +1,50 @@
+# Configuration files with sensitive data
+config.py
+.env
+
+# Log files
+*.log
+logs/
+automation/clock_automation.log
+automation/*.log
+
+# Screenshots (keep README but ignore actual screenshot files)
+screenshots/*/
+screenshots/*.png
+screenshots/*.jpg
+screenshots/*.jpeg
+automation/screenshots/*/
+automation/screenshots/*.png
+automation/screenshots/**/*.png
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Chrome driver
+chromedriver
+chromedriver.exe
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test outputs
+test_*.png
+debug_*.png
